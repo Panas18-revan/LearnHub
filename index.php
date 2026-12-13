@@ -1,4 +1,57 @@
+<?php
+    require_once 'functions.php';
 
+    $featuredCourses = [
+        [
+            "title" => "Web Development",
+            "description" => "Learn HTML, CSS, JavaScript and build modern websites.",
+            "image" => "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+            "alt" => "Computer programming on a laptop",
+            "link" => "https://developer.mozilla.org/",
+            "category" => [
+                "Level" => "Beginner",
+                "Length" => "6 weeks"
+            ]
+        ],
+        [
+            "title" => "Data Analytics",
+            "description" => "Learn Excel, SQL, Python and data visualization.",
+            "image" => "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "alt" => "Data analytics charts and graphs",
+            "link" => "https://www.kaggle.com/learn",
+            "category" => [
+                "Level" => "Intermediate",
+                "Length" => "8 weeks"
+            ]
+        ],
+        [
+            "title" => "Computer Science",
+            "description" => "Understand programming, algorithms and computer systems.",
+            "image" => "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80",
+            "alt" => "Student learning through an online computer course",
+            "link" => "https://www.geeksforgeeks.org/",
+            "category" => [
+                "Level" => "Advanced",
+                "Length" => "10 weeks"
+            ]
+        ],
+        [
+            "title" => "Python Basics",
+            "description" => "Start programming with Python through simple, practical exercises.",
+            "image" => "https://images.unsplash.com/photo-1526379879527-8559ecfcaec0?auto=format&fit=crop&w=800&q=80",
+            "alt" => "Python code displayed on a monitor",
+            "link" => "https://www.freecodecamp.org/",
+            "category" => [
+                "Level" => "Beginner",
+                "Length" => "4 weeks"
+            ]
+        ]
+    ];
+
+    $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+    $courseSummaries = getCourseSummaries($featuredCourses);
+    $totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +66,6 @@
     <header class="header">
         <div class="logo">Learn<span>Hub</span></div>
 
-        <!-- Navigation -->
         <nav>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -27,7 +79,6 @@
 
     <main id="home">
 
-        <!-- Hero Section -->
         <section class="hero">
             <div class="hero-content">
                 <h1>Learn Something New Every Day</h1>
@@ -46,37 +97,51 @@
             </figure>
         </section>
 
+        <!-- Popular Courses: foreach loop -->
         <section id="courses" class="courses section">
             <h2>Popular Courses</h2>
             <p class="subtitle">Choose a course and start learning today.</p>
 
             <div class="course-container">
-
-                <article class="course-card">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-                         alt="Computer programming on a laptop">
-                    <h3>Web Development</h3>
-                    <p>Learn HTML, CSS, JavaScript and build modern websites.</p>
-                    <a href="https://developer.mozilla.org/" target="_blank">Learn More</a>
-                </article>
-
-                <article class="course-card">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
-                         alt="Data analytics charts and graphs">
-                    <h3>Data Analytics</h3>
-                    <p>Learn Excel, SQL, Python and data visualization.</p>
-                    <a href="https://www.kaggle.com/learn" target="_blank">Learn More</a>
-                </article>
-
-                <article class="course-card">
-                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f"
-                         alt="Student learning through an online computer course">
-                    <h3>Computer Science</h3>
-                    <p>Understand programming, algorithms and computer systems.</p>
-                    <a href="https://www.geeksforgeeks.org/" target="_blank">Learn More</a>
-                </article>
-
+                <?php foreach ($featuredCourses as $course): ?>
+                    <article class="course-card">
+                        <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+                        <h3><?= $course["title"] ?></h3>
+                        <p><?= $course["description"] ?></p>
+                        <a href="<?= $course["link"] ?>" target="_blank">Learn More</a>
+                    </article>
+                <?php endforeach; ?>
             </div>
+        </section>
+
+        <!-- Beginner Courses: array_filter -->
+        <section id="beginner" class="courses section">
+            <h2>Beginner Courses</h2>
+            <p class="subtitle">New to learning? Start with these courses.</p>
+
+            <div class="course-container">
+                <?php foreach ($beginnerCourses as $course): ?>
+                    <article class="course-card">
+                        <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+                        <h3><?= $course["title"] ?></h3>
+                        <p><?= $course["description"] ?></p>
+                        <a href="<?= $course["link"] ?>" target="_blank">Learn More</a>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <!-- Course at a Glance: array_map, Total: array_reduce -->
+        <section id="overview" class="about section">
+            <h2>Course at a Glance</h2>
+
+            <ul>
+                <?php foreach ($courseSummaries as $summary): ?>
+                    <li><?= $summary ?></li>
+                <?php endforeach; ?>
+            </ul>
+
+            <?php echo "<p>Total study time: " . $totalWeeks . " weeks</p>"; ?>
         </section>
 
         <section id="resources" class="learning-layout section">
@@ -121,7 +186,6 @@
                 </article>
             </div>
 
-            <!-- Aside / Sidebar -->
             <aside class="sidebar">
                 <h2>Announcements</h2>
 
@@ -139,7 +203,6 @@
                     <h3>Daily Learning Goal</h3>
                     <p>Spend at least one hour learning something new.</p>
                 </article>
-
             </aside>
 
         </section>
@@ -152,7 +215,6 @@
 
             <div class="media-container">
 
-                <!-- Video -->
                 <article class="media-card">
                     <h3>Educational Video</h3>
 
@@ -169,7 +231,7 @@
                     <h3>Audio Learning</h3>
 
                     <audio controls>
-                        <source src="C:\Users\Panas Koirala\OneDrive\Documents\Full Stack Development\Workshop 1\tanweraman-motorcycle-engine-rev-2-337870.mp3"
+                        <source src="audio/tanweraman-motorcycle-engine-rev-2-337870.mp3"
                                 type="audio/mpeg">
                         Your browser does not support audio.
                     </audio>
